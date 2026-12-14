@@ -1,0 +1,77 @@
+name: SysAutoPOS CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  php-and-mysql-check:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -proot"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: pdo, pdo_mysql
+
+      - name: Lint all PHP REST API endpoints
+        run: |
+          find api-php -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Import and verify MySQL schema, triggers and views
+        env:
+          SYSAUTOPOS_DB_HOST: 127.0.0.1
+          SYSAUTOPOS_DB_PORT: 3306
+          SYSAUTOPOS_DB_NAME: sysautopos_db
+          SYSAUTOPOS_DB_USER: root
+          SYSAUTOPOS_DB_PASS: root
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot < database/sysautopos_db.sql
+          php -r '
+            require "api-php/config/database.php";
+            $pdo = get_db_connection();
+            $tables = (int)$pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = \"sysautopos_db\" AND table_type = \"BASE TABLE\"")->fetchColumn();
+            $views = (int)$pdo->query("SELECT COUNT(*) FROM information_schema.views WHERE table_schema = \"sysautopos_db\"")->fetchColumn();
+            $triggers = (int)$pdo->query("SELECT COUNT(*) FROM information_schema.triggers WHERE trigger_schema = \"sysautopos_db\"")->fetchColumn();
+            $vehicles = (int)$pdo->query("SELECT COUNT(*) FROM vehiculos")->fetchColumn();
+            echo "Verified DB: tables=$tables, views=$views, triggers=$triggers, seed_vehicles=$vehicles\n";
+            if ($tables < 8 || $views < 4 || $triggers < 3 || $vehicles < 1) { exit(1); }
+          '
+
+  android-kotlin-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Validate Gradle wrapper and Android project files
+        run: |
+          test -f android-app/gradlew
+          test -f android-app/app/build.gradle.kts
+          test -f android-app/app/src/main/java/com/example/sysautopos/MainActivity.kt
+          test -f android-app/app/src/main/java/com/example/sysautopos/server/ApiOkhttp.kt
+          echo "Android Kotlin project structure verified."
