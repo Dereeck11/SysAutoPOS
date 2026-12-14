@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="primary">#0F2C59</color>
+    <color name="primary_dark">#091C3B</color>
+    <color name="primary_light">#1E4B8F</color>
+    <color name="secondary">#1D5B9E</color>
+    <color name="accent">#D97706</color>
+
+    <color name="bg_screen">#F4F6F9</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="stroke_subtle">#E2E8F0</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_muted">#64748B</color>
+
+    <color name="status_disponible">#15803D</color>
+    <color name="status_disponible_bg">#DCFCE7</color>
+    <color name="status_reservado">#B45309</color>
+    <color name="status_reservado_bg">#FEF3C7</color>
+    <color name="status_taller">#C2410C</color>
+    <color name="status_taller_bg">#FFEDD5</color>
+    <color name="status_vendido">#475569</color>
+    <color name="status_vendido_bg">#E2E8F0</color>
+    <color name="status_error">#B91C1C</color>
+    <color name="status_error_bg">#FEE2E2</color>
+</resources>

@@ -1,0 +1,22 @@
+# Android / Gradle
+android-app/.gradle/
+android-app/.idea/
+android-app/.kotlin/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+*.apk
+*.aab
+*.iml
+*.hprof
+
+# PHP / Env / Logs
+.env
+*.log
+error_log.txt
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_catalogo"
+        android:icon="@drawable/ic_car"
+        android:title="@string/nav_catalogo" />
+    <item
+        android:id="@+id/nav_comparar"
+        android:icon="@drawable/ic_compare"
+        android:title="@string/nav_comparar" />
+    <item
+        android:id="@+id/nav_cotizar"
+        android:icon="@drawable/ic_calculator"
+        android:title="@string/nav_cotizar" />
+</menu>

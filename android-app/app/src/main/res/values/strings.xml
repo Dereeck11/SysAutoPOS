@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">SysAutoPOS</string>
+    <string name="brand_name">AutoMotors</string>
+    <string name="brand_subtitle">Concesionario Multimarca</string>
+    <string name="nav_catalogo">Catálogo</string>
+    <string name="nav_comparar">Comparar</string>
+    <string name="nav_cotizar">Cotizar</string>
+    <string name="nav_dashboard">Inicio</string>
+    <string name="nav_pos">POS</string>
+    <string name="nav_inventario">Inventario</string>
+    <string name="nav_operaciones">Gestión</string>
+</resources>
