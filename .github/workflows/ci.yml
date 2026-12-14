@@ -75,3 +75,12 @@ jobs:
           test -f android-app/app/src/main/java/com/example/sysautopos/MainActivity.kt
           test -f android-app/app/src/main/java/com/example/sysautopos/server/ApiOkhttp.kt
           echo "Android Kotlin project structure verified."
+
+  docker-build-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build PHP API Docker image
+        run: docker build -t sysautopos-api:ci .

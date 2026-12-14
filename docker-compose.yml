@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: sysautopos_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "${SYSAUTOPOS_DB_PASS:-sysautopos_root}"
+      MYSQL_DATABASE: sysautopos_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./database/sysautopos_db.sql:/docker-entrypoint-initdb.d/01_sysautopos_db.sql:ro
+      - sysautopos_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${SYSAUTOPOS_DB_PASS:-sysautopos_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  api:
+    build: .
+    container_name: sysautopos_api
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8081:80"
+    environment:
+      SYSAUTOPOS_DB_HOST: db
+      SYSAUTOPOS_DB_PORT: "3306"
+      SYSAUTOPOS_DB_NAME: sysautopos_db
+      SYSAUTOPOS_DB_USER: root
+      SYSAUTOPOS_DB_PASS: "${SYSAUTOPOS_DB_PASS:-sysautopos_root}"
+
+volumes:
+  sysautopos_mysql_data:

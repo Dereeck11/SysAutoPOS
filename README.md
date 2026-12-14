@@ -118,7 +118,15 @@ SysAutoPOS/
 
 ## Instalación y Ejecución Local
 
-### 1. Base de Datos y API PHP (XAMPP / Apache + MariaDB)
+### 1. Base de Datos y API PHP (Docker o XAMPP)
+
+**Opción A — Con Docker (1 comando):**
+```bash
+docker compose up --build -d
+# Verifica el estado de la API en: http://localhost:8081/sysautopos_api/index.php
+```
+
+**Opción B — Con XAMPP local:**
 1. Copia la carpeta `api-php/` dentro de `C:\xampp\htdocs\sysautopos_api\`.
 2. Importa `database/sysautopos_db.sql` en phpMyAdmin, SQLyog o desde consola MySQL.
 3. *(Opcional)* Si usas credenciales distintas a XAMPP por defecto, configura las variables indicadas en `api-php/.env.example`.
